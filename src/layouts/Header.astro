@@ -1,0 +1,143 @@
+---
+import { routes } from "../config/routes";
+import { Image } from "astro:assets";
+import logo from "../assets/img/logo.png";
+---
+
+<!--================Header Menu Area =================-->
+<div>
+  <header class="header_menu_area white_menu">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <a class="navbar-brand" href={routes.home}
+        ><Image class="logo" src={logo} alt="Logo" /><Image
+          class="logo-dark logo"
+          src={logo}
+          alt="Logo Dark"
+        /></a
+      >
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="nav navbar-nav">
+          <li class="dropdown submenu active">
+            <a
+              href=""
+              class="dropdown-toggle"
+              data-toggle="dropdown"
+              role="button"
+              aria-haspopup="true"
+              aria-expanded="false">Inicio</a
+            >
+          </li>
+          <li><a href={routes.about}>Nosotros</a></li>
+          <li class="dropdown submenu">
+            <a
+              href=""
+              class="dropdown-toggle"
+              data-toggle="dropdown"
+              role="button"
+              aria-haspopup="true"
+              aria-expanded="false">Proyectos</a
+            >
+          </li>
+          <li class="dropdown submenu">
+            <a
+              href=""
+              class="dropdown-toggle"
+              data-toggle="dropdown"
+              role="button"
+              aria-haspopup="true"
+              aria-expanded="false">Blog</a
+            >
+          </li>
+          <li><a href={routes.contact}>Contacto</a></li>
+        </ul>
+        <ul class="nav navbar-nav navbar-right">
+          <li class="active"><a href="#">Eng</a></li>
+          <li><a href="#">Fra</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <header class="full_header content-white mobile_menu">
+    <div class="float-left">
+      <a class="logo" href={routes.home}
+        ><Image class="logo" src={logo} alt="Logo" /><Image
+          class="logo-dark logo"
+          src={logo}
+          alt="Logo Dark"
+        /></a
+      >
+      <a class="phone" href="tel:3689565656"
+        ><i class="lnr lnr-phone-handset"></i> (+070) 3689 56 56 56</a
+      >
+    </div>
+    <div class="float-right">
+      <div class="bar_menu">
+        <i class="lnr lnr-menu"></i>
+      </div>
+    </div>
+  </header>
+  <div class="click-capture"></div>
+  <div class="side_menu">
+    <span class="close-menu lnr lnr-cross right-boxed"></span>
+    <div class="menu-lang right-boxed">
+      <a href="" class="active">Eng</a>
+      <a href="">Fra</a>
+      <a href="">ger</a>
+    </div>
+    <ul class="menu-list right-boxed">
+      <li class="active">
+        <a href={routes.home}>Inicio </a>
+      </li>
+      <li>
+        <a href={routes.about}>Nosotros </a>
+      </li>
+      <li>
+        <a href={routes.home}>Proyectos </a>
+       
+      </li>
+      <li><a href={routes.blog}>Blog</a></li>
+      <li><a href={routes.contact}>Contacto</a></li>
+    </ul>
+    <div class="menu-footer right-boxed">
+      <div class="social-list">
+        <a href="" class="icon ion-social-twitter"></a>
+        <a href="" class="icon ion-social-facebook"></a>
+        <a href="" class="icon ion-social-googleplus"></a>
+        <a href="" class="icon ion-social-linkedin"></a>
+        <a href="" class="icon ion-social-dribbble-outline"></a>
+      </div>
+      <div class="copy">
+        © Grupo Asirel <span id="year"></span>. Todos los derechos reservados.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  // Set the current year in the footer
+  const year = document.getElementById("year");
+  if (year) {
+    year.textContent = new Date().getFullYear().toString();
+  }
+</script>
+
+<style>
+  .logo {
+    background-color: white;
+  }
+</style>
